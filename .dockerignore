@@ -1,0 +1,19 @@
+# Ignore local dependencies, as they are installed inside the container
+node_modules
+
+# Ignore logs and environment files
+npm-debug.log
+.env
+
+# Ignore the Dockerfile itself and any OS-specific files
+Dockerfile
+.DS_Store
+Thumbs.db
+
+# Ignore Git files
+.git
+.gitignore
+
+# CRITICAL: Never include your secret service account key in the Docker image!
+# This is handled by Fly.io's secrets management.
+serviceAccountKey.json
