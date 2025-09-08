@@ -13,19 +13,74 @@ full_url = f"{FLY_APP_URL}{ENDPOINT}"
 # This dictionary represents the `parameters` that your Vapi prompt would extract.
 # You can change these values to test different scenarios.
 test_order_params = {
+    "id_restaurante": "pizzaHut1",
     "nombre_cliente": "Cliente de Prueba (Python)",
-    "telefono": "555-TEST-1234",
+    "telefono": "555-TEST-1234",  # Can be empty string or omitted
     "tipo_de_pedido": "pickup", # Can be "pickup" or "delivery"
     "platillos": "1 empanada de carne picante, 2 empanadas de humita",
-    "precio_total": 162, # This should be a number
-    "metodo_pago": "efectivo"
+    "precio_total": 162, # Can be omitted or 0 - will default to 0
+    "metodo_pago": "efectivo",
+    "region": "MX"  # Can be omitted - will default to "MX"
 }
 
+# Test scenarios you can try:
+# 1. Missing phone: set "telefono": "" or remove the line
+# 2. Missing price: set "precio_total": 0 or remove the line
+# 3. Missing region: remove the "region" line - will default to "MX"
+# 4. All missing: remove all optional parameter lines
+
+# Example: Test with missing phone and price
+test_order_params_missing = {
+    "id_restaurante": "pizzaHut1",
+    "nombre_cliente": "Cliente Sin Telefono y Precio",
+    # "telefono": "",  # Commented out to test missing phone
+    "tipo_de_pedido": "pickup",
+    "platillos": "1 empanada de queso",
+    # "precio_total": 0,  # Commented out to test missing price
+    "metodo_pago": "efectivo",
+    # "region": "MX",  # Commented out to test missing region - will default to "MX"
+}
+
+# Uncomment the line below to test with missing parameters
+# test_order_params = test_order_params_missing
+
+# Test case for pizzaHutEN1 automatic conversion
+test_order_params_en = {
+    "id_restaurante": "pizzaHutEN1",  # This will automatically become "pizzaHut1" with region "US"
+    "nombre_cliente": "Test English Customer",
+    "telefono": "555-ENGLISH-123",
+    "tipo_de_pedido": "pickup",
+    "platillos": "2 pepperoni pizzas, 1 margherita",
+    "precio_total": 45,
+    "metodo_pago": "credit_card"
+    # Note: no region specified - will automatically become "US" due to pizzaHutEN1
+}
+
+# Uncomment the line below to test the pizzaHutEN1 automatic conversion
+# test_order_params = test_order_params_en
+
+# Test case for lasAlitasCentritoValle order ID conversion
+test_order_params_alitas = {
+    "id_restaurante": "lasAlitasCentritoValle",  # Order ID will use "papaJohns1" but restaurantId stays "lasAlitasCentritoValle"
+    "nombre_cliente": "Alitas Customer",
+    "telefono": "555-ALITAS-123",
+    "tipo_de_pedido": "delivery",
+    "platillos": "12 alitas buffalo, 1 orden de papas",
+    "precio_total": 180,
+    "metodo_pago": "efectivo",
+    "region": "MX"
+}
+
+# Uncomment the line below to test the lasAlitasCentritoValle order ID conversion
+# test_order_params = test_order_params_alitas
+
 # This is the full payload structure that Vapi sends.
-# Your server expects the order details to be nested inside `tool_call.parameters`.
+# Your server expects the order details to be nested inside `tool_call.function.arguments`.
 vapi_payload = {
     "tool_call": {
-        "parameters": test_order_params
+        "function": {
+            "arguments": test_order_params
+        }
     }
 }
 
